@@ -94,27 +94,38 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>html, body, #status { background-color: #000000 !important; }</style>
+<style>
+html, body, #status {
+	background-color: #000000 !important;
+	overflow: hidden !important;
+}
+#status-splash {
+	position: fixed !important;
+	top: 0 !important;
+	left: 50% !important;
+	transform: translateX(-50%) !important;
+	height: 100% !important;
+	width: auto !important;
+	max-width: none !important;
+	max-height: 100% !important;
+	margin: 0 !important;
+}
+</style>
 <script>
+window.addEventListener("DOMContentLoaded", () => {
 	const tg = window.Telegram?.WebApp;
-	if (tg && tg.initData) {
+	if (tg && tg.platform && tg.platform !== "unknown") {
 		tg.ready();
-		tg.expand(); // Максимум высоты на десктопе и старых клиентах
-
-		// Fullscreen только на мобилках (Bot API 8.0+), на десктопе не нужно
+		tg.expand();
 		if (tg.isVersionAtLeast?.("8.0") && ["ios", "android"].includes(tg.platform)) {
 			tg.requestFullscreen();
 		}
-
-		// Запрещаем закрытие мини-аппа свайпом вниз по экрану
 		tg.disableVerticalSwipes?.();
-
-		// Красим фон/шапку TG в чёрный под цвет игры
 		tg.setHeaderColor?.("#000000");
 		tg.setBackgroundColor?.("#000000");
 	}
+});
 </script>
-
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -133,7 +144,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18015248,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18015808,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
