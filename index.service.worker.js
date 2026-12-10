@@ -4,14 +4,14 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1787009772|17156626874';
+const CACHE_VERSION = '1796863067|560501971';
 /** @type {string} */
 const CACHE_PREFIX = 'Shariki MAIN-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 /** @type {string} */
 const OFFLINE_URL = 'index.offline.html';
 /** @type {boolean} */
-const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = true;
+const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 // Files that will be cached on load.
 /** @type {string[]} */
 const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","index.audio.worklet.js","index.audio.position.worklet.js"];
@@ -87,11 +87,13 @@ async function fetchAndCache(event, cache, isCacheable) {
 	return response;
 }
 
-self.addEventListener('fetch', (event) => {
-    // Игнорируем запросы к Umami Cloud, пусть идут напрямую в сеть
-    if (event.request.url.includes('cloud.umami.is')) {
-        return;
-    }
+self.addEventListener(
+	'fetch',
+	/**
+	 * Triggered on fetch
+	 * @param {FetchEvent} event
+	 */
+	(event) => {
 		const isNavigate = event.request.mode === 'navigate';
 		const url = event.request.url || '';
 		const referrer = event.request.referrer || '';
