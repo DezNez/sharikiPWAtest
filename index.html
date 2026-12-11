@@ -112,17 +112,27 @@ html, body, #status {
 }
 </style>
 <script>
+window.__updateTgInsets = () => {
+	const tg = window.Telegram?.WebApp;
+	if (!tg) return 0;
+	window.__tgTopCss = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
+	return window.__tgTopCss;
+};
 window.addEventListener("DOMContentLoaded", () => {
 	const tg = window.Telegram?.WebApp;
 	if (tg && tg.platform && tg.platform !== "unknown") {
 		tg.ready();
 		tg.expand();
+		tg.onEvent?.("safeAreaChanged", window.__updateTgInsets);
+		tg.onEvent?.("contentSafeAreaChanged", window.__updateTgInsets);
+		tg.onEvent?.("fullscreenChanged", window.__updateTgInsets);
 		if (tg.isVersionAtLeast?.("8.0") && ["ios", "android"].includes(tg.platform)) {
 			tg.requestFullscreen();
 		}
 		tg.disableVerticalSwipes?.();
 		tg.setHeaderColor?.("#000000");
 		tg.setBackgroundColor?.("#000000");
+		window.__updateTgInsets();
 	}
 });
 </script>
@@ -144,7 +154,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18015808,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18181792,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
